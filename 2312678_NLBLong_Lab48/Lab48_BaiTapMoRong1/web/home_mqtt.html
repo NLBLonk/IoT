@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 48 - Smart Home qua MQTT (từ xa)</title>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<style>
+body{font-family:sans-serif;max-width:560px;margin:16px auto;padding:0 12px}
+.card{border:1px solid #ddd;border-radius:12px;padding:14px;margin:10px 0}
+button{padding:8px 14px;border:none;border-radius:8px;background:#2563eb;color:#fff;margin:3px;cursor:pointer}
+pre{background:#f5f5f5;padding:8px;font-size:.8rem}
+</style></head>
+<body>
+<h2>Smart Home – điều khiển từ xa qua MQTT</h2>
+<div class="card">Mã SV <input id="sid" value="2312678"> <button onclick="start()">Kết nối</button> Thiết bị: <b id="status">?</b></div>
+<div class="card">
+ <button onclick="cmd({mode:'auto'})">AUTO</button><button onclick="cmd({mode:'manual'})">MANUAL</button>
+ <button onclick="cmd({fan:1})">Quạt BẬT</button><button onclick="cmd({fan:0})">Quạt TẮT</button>
+ <button onclick="cmd({door:1})">Mở cửa</button><button onclick="cmd({door:0})">Đóng cửa</button>
+ <button onclick="cmd({light:255})">Đèn BẬT</button><button onclick="cmd({light:0})">Đèn TẮT</button>
+</div>
+<div class="card">Trạng thái:<pre id="state">--</pre></div>
+<script>
+let client, base;
+function start(){ if(client) client.end(true);
+  base='dlu/iot/'+document.getElementById('sid').value.trim()+'/home';
+  client=mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{clientId:'home-'+Math.random().toString(16).slice(2,10)});
+  client.on('connect',()=>client.subscribe(base+'/#'));
+  client.on('message',(t,m)=>{const s=m.toString();
+    if(t.endsWith('/status'))document.getElementById('status').innerText=s;
+    if(t.endsWith('/state'))document.getElementById('state').innerText=JSON.stringify(JSON.parse(s),null,2);});}
+function cmd(o){ if(client&&client.connected) client.publish(base+'/cmd',JSON.stringify(o)); }
+start();
+</script></body></html>

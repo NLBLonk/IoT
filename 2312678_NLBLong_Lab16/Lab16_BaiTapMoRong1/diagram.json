@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "mx1",
+      "top": -230,
+      "left": -60,
+      "attrs": {
+        "chain": "4",
+        "layout": "fc16"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -40,
+      "left": -150,
+      "attrs": {
+        "color": "green",
+        "label": "FX"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -205,
+      "left": 280,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "40"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "mx1:DIN",
+      "esp:11",
+      "green",
+      []
+    ],
+    [
+      "mx1:CS",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "mx1:CLK",
+      "esp:12",
+      "blue",
+      []
+    ],
+    [
+      "mx1:V+",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "mx1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn1:1.l",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "btn1:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:15",
+      "green",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

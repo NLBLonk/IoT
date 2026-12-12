@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r",
+      "top": -40,
+      "left": -150,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "led_r_r",
+      "top": 45,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_y",
+      "top": 130,
+      "left": -150,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "led_y_r",
+      "top": 215,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_g",
+      "top": -40,
+      "left": -260,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "led_g_r",
+      "top": 45,
+      "left": -260,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:17",
+      "led_r_r:1",
+      "orange",
+      []
+    ],
+    [
+      "led_r_r:2",
+      "led_r:A",
+      "orange",
+      []
+    ],
+    [
+      "led_r:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:16",
+      "led_y_r:1",
+      "orange",
+      []
+    ],
+    [
+      "led_y_r:2",
+      "led_y:A",
+      "orange",
+      []
+    ],
+    [
+      "led_y:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:15",
+      "led_g_r:1",
+      "orange",
+      []
+    ],
+    [
+      "led_g_r:2",
+      "led_g:A",
+      "orange",
+      []
+    ],
+    [
+      "led_g:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,10 @@
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32-s3-devkitc-1/firmware.bin'
+elf = '.pio/build/esp32-s3-devkitc-1/firmware.elf'
+
+# Wokwi for VS Code 4.0+: giu nhat ky sau khi dung mo phong.
+[[sdcard]]
+folder = 'sdcard'
+size = '8M'
+writeback = true

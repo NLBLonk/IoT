@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dip-switch-8",
+      "id": "dip1",
+      "top": -40,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -40,
+      "left": -150,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "led1_r",
+      "top": 45,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dip1:1a",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "dip1:1b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:2a",
+      "esp:5",
+      "blue",
+      []
+    ],
+    [
+      "dip1:2b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:3a",
+      "esp:6",
+      "blue",
+      []
+    ],
+    [
+      "dip1:3b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:4a",
+      "esp:7",
+      "blue",
+      []
+    ],
+    [
+      "dip1:4b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:5a",
+      "esp:15",
+      "blue",
+      []
+    ],
+    [
+      "dip1:5b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:6a",
+      "esp:16",
+      "blue",
+      []
+    ],
+    [
+      "dip1:6b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:7a",
+      "esp:18",
+      "blue",
+      []
+    ],
+    [
+      "dip1:7b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:8a",
+      "esp:8",
+      "blue",
+      []
+    ],
+    [
+      "dip1:8b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:17",
+      "led1_r:1",
+      "orange",
+      []
+    ],
+    [
+      "led1_r:2",
+      "led1:A",
+      "orange",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

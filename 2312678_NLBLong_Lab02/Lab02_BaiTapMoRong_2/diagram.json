@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_r", "top": -40, "left": -150, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "led_r_r",
+      "top": 43.2,
+      "left": -125.35,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_y",
+      "top": 130.8,
+      "left": -207.4,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "led_y_r",
+      "top": 177.6,
+      "left": -182.95,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_g",
+      "top": -40,
+      "left": -260,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "led_g_r",
+      "top": 42.65,
+      "left": -231.8,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -80.2,
+      "left": -96,
+      "attrs": { "color": "blue", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:17", "led_r_r:1", "orange", [] ],
+    [ "led_r_r:2", "led_r:A", "orange", [] ],
+    [ "led_r:C", "esp:GND.1", "black", [ "v228.4", "h140.08" ] ],
+    [ "esp:16", "led_y_r:1", "orange", [] ],
+    [ "led_y_r:2", "led_y:A", "orange", [] ],
+    [ "led_y:C", "esp:GND.1", "black", [ "v58.4", "h140.08" ] ],
+    [ "esp:15", "led_g_r:1", "orange", [] ],
+    [ "led_g_r:2", "led_g:A", "orange", [] ],
+    [ "led_g:C", "esp:GND.1", "black", [ "v228.4", "h250.08" ] ],
+    [ "btn1:1.l", "esp:4", "blue", [ "v-28.8", "h76.8", "v153.78" ] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [ "h-182.4", "v278.6", "h283.48" ] ]
+  ],
+  "dependencies": {}
+}

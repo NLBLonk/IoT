@@ -1,0 +1,443 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dip-switch-8",
+      "id": "dip1",
+      "top": -40,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -40,
+      "left": -150,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "led1_r",
+      "top": 45,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-74hc595",
+      "id": "sr1",
+      "top": -40,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led-bar-graph",
+      "id": "bar1",
+      "top": 180,
+      "left": 700,
+      "attrs": {
+        "color": "lime"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r1",
+      "top": 80,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r2",
+      "top": 122,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r3",
+      "top": 164,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r4",
+      "top": 206,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r5",
+      "top": 248,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r6",
+      "top": 290,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r7",
+      "top": 332,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "bar_r8",
+      "top": 374,
+      "left": 510,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dip1:1a",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "dip1:1b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:2a",
+      "esp:5",
+      "blue",
+      []
+    ],
+    [
+      "dip1:2b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:3a",
+      "esp:6",
+      "blue",
+      []
+    ],
+    [
+      "dip1:3b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:4a",
+      "esp:7",
+      "blue",
+      []
+    ],
+    [
+      "dip1:4b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:5a",
+      "esp:15",
+      "blue",
+      []
+    ],
+    [
+      "dip1:5b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:6a",
+      "esp:16",
+      "blue",
+      []
+    ],
+    [
+      "dip1:6b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:7a",
+      "esp:18",
+      "blue",
+      []
+    ],
+    [
+      "dip1:7b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dip1:8a",
+      "esp:8",
+      "blue",
+      []
+    ],
+    [
+      "dip1:8b",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:17",
+      "led1_r:1",
+      "orange",
+      []
+    ],
+    [
+      "led1_r:2",
+      "led1:A",
+      "orange",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:DS",
+      "esp:11",
+      "green",
+      []
+    ],
+    [
+      "sr1:SHCP",
+      "esp:12",
+      "blue",
+      []
+    ],
+    [
+      "sr1:STCP",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "sr1:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "sr1:MR",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "sr1:OE",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q0",
+      "bar_r1:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r1:2",
+      "bar1:A1",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q1",
+      "bar_r2:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r2:2",
+      "bar1:A2",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q2",
+      "bar_r3:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r3:2",
+      "bar1:A3",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C3",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q3",
+      "bar_r4:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r4:2",
+      "bar1:A4",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C4",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q4",
+      "bar_r5:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r5:2",
+      "bar1:A5",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C5",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q5",
+      "bar_r6:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r6:2",
+      "bar1:A6",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C6",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q6",
+      "bar_r7:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r7:2",
+      "bar1:A7",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C7",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q7",
+      "bar_r8:1",
+      "orange",
+      []
+    ],
+    [
+      "bar_r8:2",
+      "bar1:A8",
+      "orange",
+      []
+    ],
+    [
+      "bar1:C8",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

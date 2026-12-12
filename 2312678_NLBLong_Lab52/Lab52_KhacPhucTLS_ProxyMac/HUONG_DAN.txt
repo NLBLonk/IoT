@@ -1,0 +1,22 @@
+Lab52 – Cách thử khi HTTPS trực tiếp tới Gemini bị TLS EOF (-29312)
+
+Đây là workaround kiểm thử, không phải chức năng HTTPS trực tiếp của ESP32.
+
+1. Giải nén ZIP sửa lỗi này. Trên VS Code, trong project bài chính Lab52,
+   thay include/gemini.h bằng file include/gemini.h từ gói này.
+   KHÔNG thay include/secrets.h; KHÔNG sửa src/main.cpp hay diagram.json.
+2. Mở Terminal của Mac, tại thư mục chứa gemini_proxy.py chạy:
+       python3 gemini_proxy.py
+   Khi được hỏi Gemini API key, nhập key của bạn; màn hình sẽ không hiển thị
+   ký tự và key không được lưu vào file. Đừng chụp ảnh lúc nhập key.
+3. Giữ Terminal đang chạy, trên VS Code nhấn PlatformIO Build rồi khởi động lại Wokwi.
+4. Nhấn nút ASK. Khi thành công, Terminal trên Mac báo
+       [PROXY] Gemini HTTP 200
+   và Serial Monitor của ESP32 in câu trả lời.
+5. Nếu Mac báo HTTP 400/401/403/404/429: gọi tới Gemini đã qua được TLS;
+   khi đó xem lỗi xác thực, quota hoặc model. Nếu Mac báo 502: kiểm tra mạng Mac.
+
+Bảo mật: Code trên ESP32 không gửi key sang Mac. Key chỉ được nhập trực tiếp
+ở Terminal bằng getpass; Mac gửi key tới Google bằng HTTPS. Proxy chỉ dùng
+thử nghiệm trên máy cá nhân, đóng bằng Ctrl+C sau khi xong.
+Không đưa khóa thật vào GitHub hoặc ZIP bài nộp.

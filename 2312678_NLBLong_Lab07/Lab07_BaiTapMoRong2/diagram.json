@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -40,
+      "left": -150,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 45,
+      "left": -150,
+      "attrs": {
+        "color": "red",
+        "label": "DO"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 130,
+      "left": -150,
+      "attrs": {
+        "color": "yellow",
+        "label": "MI"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 215,
+      "left": -150,
+      "attrs": {
+        "color": "green",
+        "label": "SOL"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potOct",
+      "top": 300,
+      "left": -150,
+      "attrs": {
+        "value": "512"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "bz1:2",
+      "esp:18",
+      "red",
+      []
+    ],
+    [
+      "bz1:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn1:1.l",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "btn1:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn2:1.l",
+      "esp:5",
+      "blue",
+      []
+    ],
+    [
+      "btn2:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn3:1.l",
+      "esp:6",
+      "blue",
+      []
+    ],
+    [
+      "btn3:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potOct:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "potOct:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potOct:SIG",
+      "esp:1",
+      "green",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

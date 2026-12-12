@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": -40,
+      "left": -150,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 45,
+      "left": -150,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 130,
+      "left": -150,
+      "attrs": {
+        "color": "green",
+        "label": "MODE"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potR",
+      "top": -65,
+      "left": 265,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potG",
+      "top": 50,
+      "left": 265,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potB",
+      "top": 165,
+      "left": 265,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "rgb1:R",
+      "esp:17",
+      "red",
+      []
+    ],
+    [
+      "rgb1:G",
+      "esp:16",
+      "green",
+      []
+    ],
+    [
+      "rgb1:B",
+      "esp:15",
+      "blue",
+      []
+    ],
+    [
+      "rgb1:COM",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot1:SIG",
+      "esp:1",
+      "violet",
+      []
+    ],
+    [
+      "pot1:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn1:1.l",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "btn1:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potR:SIG",
+      "esp:2",
+      "red",
+      []
+    ],
+    [
+      "potR:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "potR:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potG:SIG",
+      "esp:5",
+      "green",
+      []
+    ],
+    [
+      "potG:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "potG:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potB:SIG",
+      "esp:6",
+      "blue",
+      []
+    ],
+    [
+      "potB:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "potB:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "author": "Tran Vinh Phuc - DLU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "tft1",
+      "top": -230,
+      "left": -60,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -40,
+      "left": -150,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -162,
+      "left": 208,
+      "attrs": {
+        "temperature": "26",
+        "humidity": "55"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 55,
+      "left": 300,
+      "attrs": {
+        "lux": "500"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pullup_dht",
+      "top": -90,
+      "left": 340,
+      "rotate": 90,
+      "attrs": {
+        "value": "10000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "tft1:CS",
+      "esp:10",
+      "green",
+      []
+    ],
+    [
+      "tft1:D/C",
+      "esp:9",
+      "green",
+      []
+    ],
+    [
+      "tft1:RST",
+      "esp:8",
+      "green",
+      []
+    ],
+    [
+      "tft1:MOSI",
+      "esp:11",
+      "green",
+      []
+    ],
+    [
+      "tft1:SCK",
+      "esp:12",
+      "green",
+      []
+    ],
+    [
+      "tft1:MISO",
+      "esp:13",
+      "green",
+      []
+    ],
+    [
+      "tft1:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "tft1:LED",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "tft1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot1:SIG",
+      "esp:1",
+      "violet",
+      []
+    ],
+    [
+      "pot1:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "v21",
+        "h-24"
+      ]
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v33",
+        "h-6"
+      ]
+    ],
+    [
+      "dht1:SDA",
+      "esp:15",
+      "green",
+      [
+        "v45",
+        "h-24"
+      ]
+    ],
+    [
+      "ldr1:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "ldr1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr1:AO",
+      "esp:2",
+      "violet",
+      []
+    ],
+    [
+      "pullup_dht:1",
+      "dht1:SDA",
+      "yellow",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pullup_dht:2",
+      "esp:3V3.1",
+      "red",
+      [
+        "v15",
+        "h-20"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

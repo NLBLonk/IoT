@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "author": "NLBLong - thuc hanh IoT",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -15,
+      "left": 95,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -305,
+      "left": 10,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq2",
+      "top": -175,
+      "left": -220,
+      "attrs": {
+        "ppm": "400"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz",
+      "top": 55,
+      "left": -210,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 150,
+      "left": -210,
+      "attrs": {
+        "color": "red",
+        "label": "BAO NGUY HIEM"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 185,
+      "left": -190,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 60,
+      "left": 310,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": 230,
+      "left": 340,
+      "attrs": {
+        "color": "yellow",
+        "label": "QUAT MO PHONG"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 270,
+      "left": 345,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMute",
+      "top": 205,
+      "left": -90,
+      "attrs": {
+        "color": "green",
+        "label": "TAT COI"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "esp:41",
+      "green",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "esp:40",
+      "blue",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mq2:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "mq2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mq2:AOUT",
+      "esp:2",
+      "green",
+      []
+    ],
+    [
+      "mq2:DOUT",
+      "esp:15",
+      "blue",
+      []
+    ],
+    [
+      "buzz:2",
+      "esp:18",
+      "red",
+      []
+    ],
+    [
+      "buzz:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:17",
+      "r1:1",
+      "red",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "red",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "relay:IN",
+      "esp:39",
+      "orange",
+      []
+    ],
+    [
+      "relay:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "relay:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:3V3.1",
+      "relay:COM",
+      "red",
+      []
+    ],
+    [
+      "relay:NO",
+      "r2:1",
+      "orange",
+      []
+    ],
+    [
+      "r2:2",
+      "fan:A",
+      "yellow",
+      []
+    ],
+    [
+      "fan:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnMute:1.l",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "btnMute:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
