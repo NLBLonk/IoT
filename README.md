@@ -127,7 +127,7 @@ Kho này chỉ lưu báo cáo nhóm và các bài thực hành cá nhân, không
 
 | Tên viết tắt | Vai trò |
 | --- | --- |
-| BTAT | Nhóm trưởng |
+| [BTAT](https://github.com/ThuHime) | Nhóm trưởng |
 | NTT | Thành viên Nhóm 5 |
 | [NLBL](https://github.com/NLBLonk) | Thành viên Nhóm 5 |
 | PTND | Thành viên Nhóm 5 |
